@@ -110,7 +110,7 @@ public final class UploadRequest: DataRequest, @unchecked Sendable {
         }
 
         switch uploadable {
-        case let .data(data): return session.uploadTask(with: request, from: data)
+        case .data: return session.uploadTask(withStreamedRequest: request)
         case let .file(url, _): return session.uploadTask(with: request, fromFile: url)
         case .stream: return session.uploadTask(withStreamedRequest: request)
         }
